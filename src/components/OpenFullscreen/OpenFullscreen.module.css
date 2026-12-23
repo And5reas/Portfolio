@@ -1,4 +1,4 @@
-.play {
+.open {
     margin: 0 10px 10px 10px;
     padding: 10px 24px;
     border: none;
@@ -11,7 +11,7 @@
     transition: 0.2s ease-in;
 }
 
-.play:hover {
+.open:hover {
     background-color: #3b4496;
 }
 

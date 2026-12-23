@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import style from "./PortfolioItem.module.css";
 import RenderPdfs from "../RenderPdfs/RenderPdfs.jsx";
-import PlayGame from "../PlayGame/PlayGame.jsx";
+import OpenFullscreen from "../OpenFullscreen/OpenFullscreen.jsx";
 
 function PortfolioItem({constraint, items=[]}) {
 
@@ -97,7 +97,7 @@ function PortfolioItem({constraint, items=[]}) {
                             <h1 className={style.title}>{project.title}</h1>
                             <img className={style.linkImage} src={project.linkImage} alt="IconLink" />
                         </div>
-                        {project.game && <PlayGame game={project.game} title={project.title} />}
+                        {project.interactive && <OpenFullscreen {...project.interactive} title={project.title} />}
                         <span className={style.description}>{project.description}</span>
                     </div>
                 </motion.div>

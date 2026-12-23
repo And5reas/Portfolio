@@ -48,7 +48,10 @@ export default [
         "linkImage": GitHubLogo,
         "image": MazeCave,
         "title": "MazeCave",
-        "game": lazy(() => import("./../games/MazeCave/MazeCave.jsx")),
+        "interactive": {
+            "label": "▶ Jogar no navegador",
+            "content": lazy(() => import("./../games/MazeCave/MazeCave.jsx"))
+        },
         "description": <p>Criei este jogo na faculdade, mais especificamente, no meu 2° semestre. O objetivo deste jogo é responder perguntas de matemática enquanto resolve um labirinto. A dificuldade deste videogame é responder as perguntas e terminar o labirinto dentro de um tempo limite. É bem divertido de jogar, apesar da pouca complexidade. Dito isso, este jogo foi pensado para crianças da terceira série do ensino fundamental. <br /> O MazeCave também foi apresentado na 15ª edição do <a className="label" data="1/MazeCaveCobric" >COBRIC</a>, junto do MoreLife. Além disso, tive a oportunidade de patentear este jogo por meio da própria faculdade.</p>,
         "assets": [
             {
@@ -76,6 +79,10 @@ export default [
         "linkImage": Play,
         "image": Braco, 
         "title": "Braço Hidráulico",
+        "interactive": {
+            "label": "Ver modelo em 3D",
+            "content": lazy(() => import("./../models/BracoHidraulico/BracoHidraulico.jsx"))
+        },
         "description": <p>Este projeto deu bastante trabalho. Trata-se de um braço hidráulico controlado por gestos. A parte física do projeto foi feita de papelão, com o objetivo de mostrar que não é preciso de materiais sofisticados para realizar um projeto ambicioso como este, seringas que funcionam como pistões, e motores de torque para poder "pressurizar" a água e empurrar as seringas que estão nas articulações do braço, realizando os movimentos. O software utilizado no projeto para interpretar os gestos foi desenvolvido em Python, utilizando a biblioteca OpenCV.</p>,
         "assets": []
     },
