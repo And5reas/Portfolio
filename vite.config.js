@@ -2,8 +2,8 @@ import { resolve } from "path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-const root = resolve(__dirname, "src");
-const outDir = resolve(__dirname, "dist");
+const root = resolve(import.meta.dirname, "src");
+const outDir = resolve(import.meta.dirname, "dist");
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -13,7 +13,7 @@ export default defineConfig({
   build: {
     outDir,
     emptyOutDir: true,
-    rollupOptions: {
+    rolldownOptions: {
       input: {
         main: resolve(root, "index.html")
       },
