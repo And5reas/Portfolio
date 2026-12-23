@@ -1,3 +1,5 @@
+import { lazy } from "react"
+
 // Project images
 import MoreLife  from "./../assets/images/MoreLife.png"
 import MazeCave  from "./../assets/images/MazeCave.png"
@@ -46,6 +48,7 @@ export default [
         "linkImage": GitHubLogo,
         "image": MazeCave,
         "title": "MazeCave",
+        "game": lazy(() => import("./../games/MazeCave/MazeCave.jsx")),
         "description": <p>Criei este jogo na faculdade, mais especificamente, no meu 2° semestre. O objetivo deste jogo é responder perguntas de matemática enquanto resolve um labirinto. A dificuldade deste videogame é responder as perguntas e terminar o labirinto dentro de um tempo limite. É bem divertido de jogar, apesar da pouca complexidade. Dito isso, este jogo foi pensado para crianças da terceira série do ensino fundamental. <br /> O MazeCave também foi apresentado na 15ª edição do <a className="label" data="1/MazeCaveCobric" >COBRIC</a>, junto do MoreLife. Além disso, tive a oportunidade de patentear este jogo por meio da própria faculdade.</p>,
         "assets": [
             {

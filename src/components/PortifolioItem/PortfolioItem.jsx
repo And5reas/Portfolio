@@ -1,13 +1,15 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import PropTypes from "prop-types";
 import style from "./PortfolioItem.module.css";
 import RenderPdfs from "../RenderPdfs/RenderPdfs.jsx";
+import PlayGame from "../PlayGame/PlayGame.jsx";
 
 function PortfolioItem({constraint, items=[]}) {
 
     const [moveContainer, setMoveContainer] = useState(false)
     const [projects, setProjects] = useState(items)
+    // Duração da flutuação de cada card (5 a 24s), sorteada uma única vez
+    const [durations] = useState(() => items.map(() => 5 + Math.floor(Math.random() * 20)))
 
     useEffect(() => {
         const labels = document.getElementsByClassName("label")
@@ -54,18 +56,7 @@ function PortfolioItem({constraint, items=[]}) {
         }
     }, [projects])
 
-    const delays = []
-    const randCalc = () => Math.floor(Math.random() * 25)
-
-    const itemList = projects.map(project => {
-
-        let randTime = randCalc()
-
-        while (randTime in delays || randTime < 5) {
-            randTime = randCalc()
-        }
-        
-        delays.push(randTime)
+    const itemList = projects.map((project, index) => {
 
         return (
             <motion.div
@@ -80,7 +71,7 @@ function PortfolioItem({constraint, items=[]}) {
                         y: [0, 10, 0]
                     }}
                     transition={{
-                        repeat: Infinity, duration: randTime, type: "tween"
+                        repeat: Infinity, duration: durations[index], type: "tween"
                     }}
                 >
                     <div className={style.bright}>
@@ -106,6 +97,7 @@ function PortfolioItem({constraint, items=[]}) {
                             <h1 className={style.title}>{project.title}</h1>
                             <img className={style.linkImage} src={project.linkImage} alt="IconLink" />
                         </div>
+                        {project.game && <PlayGame game={project.game} title={project.title} />}
                         <span className={style.description}>{project.description}</span>
                     </div>
                 </motion.div>
@@ -117,23 +109,6 @@ function PortfolioItem({constraint, items=[]}) {
         )})
 
     return (itemList.length > 0 ? itemList : null);
-};
-
-PortfolioItem.proptype = {
-    items: PropTypes.arrayOf(PropTypes.shape({
-        id: PropTypes.number,
-        linkImage: PropTypes.string,
-        image: PropTypes.string,
-        title: PropTypes.string,
-        description: PropTypes.string,
-        pdfs: PropTypes.arrayOf(PropTypes.shape({
-            id: PropTypes.string,
-            file: PropTypes.string,
-            heigth: PropTypes.string,
-            width: PropTypes.string,
-            data: PropTypes.string,
-        }))
-    }))
 };
 
 export default PortfolioItem;

@@ -1,0 +1,349 @@
+.jogo {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    color: whitesmoke;
+    font-family: "Snap ITC", "Chango", system-ui, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.jogo button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.barra {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+    background-color: #1F2770;
+}
+
+.barra span {
+    margin-right: auto;
+}
+
+.barra button {
+    min-width: 36px;
+    height: 30px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    background-color: #3b4496;
+}
+
+.areaPalco {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.palco {
+    position: relative;
+    overflow: hidden;
+    background-color: #000000;
+    transform-origin: 0 0;
+}
+
+.figura,
+.painel,
+.texto,
+.botao {
+    position: absolute;
+}
+
+.figura[data-conter] {
+    object-fit: contain;
+}
+
+.painel {
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.ceu {
+    background-color: lightblue;
+}
+
+.texto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.15;
+    text-align: center;
+}
+
+.esquerda {
+    justify-content: flex-start;
+    white-space: nowrap;
+}
+
+.botao {
+    padding: 0;
+    border: none;
+    background: none;
+    transition: transform 0.12s ease-out;
+}
+
+.botao img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.botao:hover {
+    transform: scale(1.1);
+}
+
+.jogo button:focus-visible {
+    outline: 4px solid #F1FA8C;
+    outline-offset: 2px;
+}
+
+.veu {
+    position: absolute;
+    inset: 0;
+    background-color: hsla(0, 0%, 0%, 0.4);
+}
+
+.personagem {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    border: none;
+    color: coral;
+    font-size: 44px;
+    background: none;
+}
+
+.personagem img {
+    max-width: 100%;
+    object-fit: fill;
+}
+
+.personagem:hover,
+.personagem:focus-visible {
+    color: greenyellow;
+}
+
+.fase {
+    position: absolute;
+    width: 256px;
+    height: 196px;
+    padding: 14px;
+    border: none;
+    background-color: darkgoldenrod;
+    transition: padding 0.12s ease-out;
+}
+
+.fase:disabled {
+    cursor: not-allowed !important;
+}
+
+.fase:hover:enabled {
+    padding: 0;
+}
+
+.fase img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.fechar {
+    position: absolute;
+    top: 40px;
+    left: 676px;
+    padding: 0;
+    border: none;
+    color: whitesmoke;
+    font-size: 27px;
+    background: none;
+}
+
+.resposta {
+    position: absolute;
+    box-sizing: border-box;
+    padding: 0;
+    border: none;
+    color: whitesmoke;
+    font-family: inherit;
+    font-size: 28px;
+    text-align: center;
+    background: none;
+}
+
+.resposta::placeholder {
+    color: whitesmoke;
+    font-size: 12px;
+    opacity: 1;
+}
+
+.resposta:focus {
+    outline: 3px dashed #F1FA8C;
+}
+
+.resposta:focus::placeholder {
+    opacity: 0;
+}
+
+.resposta:disabled {
+    color: greenyellow;
+    opacity: 1;
+    -webkit-text-fill-color: greenyellow;
+}
+
+.tempoPergunta {
+    position: absolute;
+    top: 186px;
+    left: 33px;
+    width: 1192px;
+    height: 10px;
+    background-color: #e6e6e6;
+}
+
+.tempoPergunta div {
+    height: 100%;
+    background-color: #06b025;
+}
+
+.piscar {
+    animation: piscar 1s steps(1) infinite;
+}
+
+@keyframes piscar {
+    50% { color: brown; }
+}
+
+.vinheta,
+.creditos {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    overflow: hidden;
+    background-color: #000000;
+}
+
+.vinheta img {
+    width: 100%;
+    height: 100%;
+    animation: vinheta 4.5s ease-in-out both;
+}
+
+@keyframes vinheta {
+    0% { transform: translateX(100%); }
+    30%, 75% { transform: none; }
+    100% { transform: translateX(-100%); }
+}
+
+.creditos {
+    background-color: rgb(76, 57, 42);
+}
+
+.creditos img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1284px;
+    animation: creditos 40s linear both;
+}
+
+@keyframes creditos {
+    from { transform: translateY(500px); }
+    to { transform: translateY(-3290px); }
+}
+
+.placar {
+    position: absolute;
+    top: 130px;
+    left: 100px;
+    width: 560px;
+    height: 440px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+    font-size: 26px;
+}
+
+.placar li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 20px;
+    border-bottom: 2px solid hsla(0, 0%, 0%, 0.2);
+}
+
+.formulario {
+    position: absolute;
+    top: 240px;
+    left: 90px;
+    width: 580px;
+}
+
+.formulario input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 54px;
+    border: 3px solid #6b4423;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 26px;
+    text-align: center;
+}
+
+/* Direcional para telas de toque */
+.controles {
+    display: none;
+}
+
+@media (pointer: coarse) {
+    .controles {
+        display: grid;
+        grid-template: ". costas ." 60px "esquerda frente direita" 60px / 72px 72px 72px;
+        gap: 8px;
+        align-self: center;
+        padding: 12px;
+        touch-action: none;
+    }
+
+    .controles button {
+        border: none;
+        border-radius: 14px;
+        color: #ffffff;
+        font-size: 24px;
+        background-color: #3b4496;
+        touch-action: none;
+    }
+
+    .controles button:active {
+        background-color: #6E07F3;
+    }
+}
+
+@media (pointer: coarse) and (orientation: landscape) {
+    .jogo {
+        display: grid;
+        grid-template: "barra barra" auto "palco controles" minmax(0, 1fr) / minmax(0, 1fr) auto;
+    }
+
+    .barra { grid-area: barra; }
+    .areaPalco { grid-area: palco; }
+    .controles { grid-area: controles; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vinheta img { animation-duration: 0.01s; }
+    .piscar { animation: none; }
+}
