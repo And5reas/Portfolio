@@ -1,6 +1,8 @@
 // Traduz a mão vista pela câmera em movimento do braço, como o main.py do projeto original:
 // o pulso fora da zona neutra move uma junta, e juntar polegar e indicador troca de junta.
 
+import { JUNTAS } from "./cinematica.js";
+
 export const PULSO = 0;
 export const POLEGAR = 4;
 export const INDICADOR = 8;
@@ -17,6 +19,28 @@ export const CONTROLES = {
     aberta: { nome: "Mão aberta", horizontal: "base", vertical: "cotovelo" },
     pinca: { nome: "Dedos juntos", horizontal: "garra", vertical: "ombro" },
 };
+
+/**
+ * Qual junta se move com a mão nesta direção.
+ * @param x, y distância da mão até o centro, em zonas neutras: positivo é para a direita da pessoa e para cima
+ * @returns {{ gesto: string, junta: string | null, sentido: number }} sentido: -1, 0 ou 1
+ */
+export function direcionar(gesto, x, y) {
+    if (Math.max(Math.abs(x), Math.abs(y)) < 1) return { gesto, junta: null, sentido: 0 };
+
+    // Só a direção mais forte vale, para não mexer duas juntas sem querer
+    const { horizontal, vertical } = CONTROLES[gesto];
+    if (Math.abs(x) >= Math.abs(y)) return { gesto, junta: horizontal, sentido: Math.sign(x) };
+    // Mão para cima levanta o braço: no ombro, levantar é diminuir a inclinação
+    return { gesto, junta: vertical, sentido: vertical === "ombro" ? -Math.sign(y) : Math.sign(y) };
+}
+
+/** Texto do que a mão está pedindo (movimento null: nenhuma mão na imagem) */
+export function descrever(movimento) {
+    if (!movimento) return "Mostre uma mão para a câmera";
+    const { gesto, junta, sentido } = movimento;
+    return `${CONTROLES[gesto].nome}: ${junta ? `${JUNTAS[junta].nome} ${sentido > 0 ? "+" : "−"}` : "parado"}`;
+}
 
 const distancia = (a, b, proporcao) => Math.hypot((a.x - b.x) * proporcao, a.y - b.y);
 
@@ -36,11 +60,5 @@ export function interpretar(pontos, proporcao, anterior) {
     // Como num espelho: a mão para a direita da pessoa aumenta o valor
     const x = (ZONA_NEUTRA.centroX - pontos[PULSO].x) / ZONA_NEUTRA.x;
     const y = (ZONA_NEUTRA.centroY - pontos[PULSO].y) / ZONA_NEUTRA.y;
-    if (Math.max(Math.abs(x), Math.abs(y)) <= 1) return { gesto, junta: null, sentido: 0 };
-
-    // Só a direção mais forte vale, para não mexer duas juntas sem querer
-    const { horizontal, vertical } = CONTROLES[gesto];
-    if (Math.abs(x) >= Math.abs(y)) return { gesto, junta: horizontal, sentido: Math.sign(x) };
-    // Mão para cima levanta o braço: no ombro, levantar é diminuir a inclinação
-    return { gesto, junta: vertical, sentido: vertical === "ombro" ? -Math.sign(y) : Math.sign(y) };
+    return direcionar(gesto, x, y);
 }

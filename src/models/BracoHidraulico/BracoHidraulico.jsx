@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { JUNTAS, POSE_INICIAL, moverJunta } from "./cinematica.js";
 import { criarCena } from "./cena.js";
-import { CONTROLES } from "./gestos.js";
+import { CONTROLES, descrever } from "./gestos.js";
 import Camera from "./Camera.jsx";
+import Tutorial from "./Tutorial.jsx";
 import style from "./BracoHidraulico.module.css";
 
 // Pega algo de um lado da mesa e leva para o outro, como no vídeo do projeto
@@ -18,12 +19,6 @@ const DEMONSTRACAO = [
 ];
 const TEMPO_DO_PASSO = 2200;
 
-function descrever(movimento) {
-    if (!movimento) return "Mostre uma mão para a câmera";
-    const { gesto, junta, sentido } = movimento;
-    return `${CONTROLES[gesto].nome}: ${junta ? `${JUNTAS[junta].nome} ${sentido > 0 ? "+" : "−"}` : "parado"}`;
-}
-
 export default function BracoHidraulico({ onClose }) {
     const [pose, setPose] = useState(POSE_INICIAL);
     const [demonstrando, setDemonstrando] = useState(false);
@@ -31,6 +26,7 @@ export default function BracoHidraulico({ onClose }) {
     const [comCamera, setComCamera] = useState(false);
     const [erroCamera, setErroCamera] = useState("");
     const [movimento, setMovimento] = useState(null);
+    const [ensinando, setEnsinando] = useState(true);
     const palco = useRef(null);
     const cena = useRef(null);
 
@@ -84,6 +80,21 @@ export default function BracoHidraulico({ onClose }) {
         setComCamera(!comCamera);
     };
 
+    const abrirTutorial = () => {
+        setErroCamera("");
+        setComCamera(false);
+        setDemonstrando(false);
+        setPose(POSE_INICIAL);
+        setEnsinando(true);
+    };
+
+    const fecharTutorial = (ligarCamera) => {
+        setMovimento(null);
+        setPose(POSE_INICIAL);
+        setEnsinando(false);
+        setComCamera(ligarCamera);
+    };
+
     const falharCamera = (mensagem) => {
         setErroCamera(mensagem);
         setComCamera(false);
@@ -95,8 +106,10 @@ export default function BracoHidraulico({ onClose }) {
         cena.current?.centralizar();
     };
 
+    const tutorialAberto = ensinando && !erro;
+
     return (
-        <div className={style.visualizador}>
+        <div className={`${style.visualizador} ${tutorialAberto ? style.ensinando : ""}`}>
             <div className={style.barra}>
                 <h2>Braço Hidráulico</h2>
                 <button type="button" onClick={onClose} aria-label="Fechar modelo 3D">✕</button>
@@ -108,44 +121,54 @@ export default function BracoHidraulico({ onClose }) {
 
             {comCamera && <Camera aoGesticular={gesticular} aoFalhar={falharCamera}>{descrever(movimento)}</Camera>}
 
-            <div className={style.painel}>
-                <button type="button" aria-pressed={comCamera} disabled={erro} onClick={alternarCamera}>
-                    {comCamera ? "Desligar câmera" : "Controlar com gestos"}
-                </button>
-                {erroCamera && <p className={style.aviso} role="alert">{erroCamera}</p>}
-                {comCamera && (
-                    <dl className={style.gestos}>
-                        {Object.values(CONTROLES).map(({ nome, horizontal, vertical }) => (
-                            <div key={nome}>
-                                <dt>{nome}</dt>
-                                <dd>↔ {JUNTAS[horizontal].nome}</dd>
-                                <dd>↕ {JUNTAS[vertical].nome}</dd>
-                            </div>
-                        ))}
-                    </dl>
-                )}
-                {Object.entries(JUNTAS).map(([junta, { nome, min, max, unidade }]) => (
-                    <label key={junta} className={style.junta}>
-                        <span>{nome}</span>
-                        <output>{Math.round(pose[junta])}{unidade}</output>
-                        <input
-                            type="range" min={min} max={max} value={pose[junta]}
-                            onChange={(e) => mover(junta, Number(e.target.value))}
-                        />
-                    </label>
-                ))}
-                <div className={style.acoes}>
-                    <button type="button" aria-pressed={demonstrando} onClick={() => setDemonstrando(!demonstrando)}>
-                        {demonstrando ? "Parar" : "Demonstração"}
+            {tutorialAberto ? (
+                <Tutorial
+                    aoGesticular={gesticular}
+                    aoTrocarEtapa={() => setPose(POSE_INICIAL)}
+                    aoLigarCamera={() => fecharTutorial(true)}
+                    aoSair={() => fecharTutorial(false)}
+                />
+            ) : (
+                <div className={style.painel}>
+                    <button type="button" autoFocus aria-pressed={comCamera} disabled={erro} onClick={alternarCamera}>
+                        {comCamera ? "Desligar câmera" : "Controlar com gestos"}
                     </button>
-                    <button type="button" onClick={restaurar}>Restaurar</button>
+                    {erroCamera && <p className={style.aviso} role="alert">{erroCamera}</p>}
+                    {comCamera && (
+                        <dl className={style.gestos}>
+                            {Object.values(CONTROLES).map(({ nome, horizontal, vertical }) => (
+                                <div key={nome}>
+                                    <dt>{nome}</dt>
+                                    <dd>↔ {JUNTAS[horizontal].nome}</dd>
+                                    <dd>↕ {JUNTAS[vertical].nome}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                    )}
+                    <button type="button" disabled={erro} onClick={abrirTutorial}>Como usar os gestos</button>
+                    {Object.entries(JUNTAS).map(([junta, { nome, min, max, unidade }]) => (
+                        <label key={junta} className={style.junta}>
+                            <span>{nome}</span>
+                            <output>{Math.round(pose[junta])}{unidade}</output>
+                            <input
+                                type="range" min={min} max={max} value={pose[junta]}
+                                onChange={(e) => mover(junta, Number(e.target.value))}
+                            />
+                        </label>
+                    ))}
+                    <div className={style.acoes}>
+                        <button type="button" aria-pressed={demonstrando} onClick={() => setDemonstrando(!demonstrando)}>
+                            {demonstrando ? "Parar" : "Demonstração"}
+                        </button>
+                        <button type="button" onClick={restaurar}>Restaurar</button>
+                    </div>
+                    <p className={style.dica}>
+                        {comCamera
+                            ? "Afaste o pulso do retângulo para mover e volte para ele, ou tire a mão, para parar. Mantenha a mão inteira na imagem, que não sai do seu aparelho."
+                            : "Arraste para girar a visão e use a roda ou a pinça para aproximar. O braço para sozinho antes de bater na mesa ou na caixa."}
+                    </p>
                 </div>
-                <p className={style.dica}>
-                    {comCamera
-                        ? "Afaste o pulso do retângulo para mover e volte para ele, ou tire a mão, para parar. Mantenha a mão inteira na imagem, que não sai do seu aparelho."
-                        : "Arraste para girar a visão e use a roda ou a pinça para aproximar. O braço para sozinho antes de bater na mesa ou na caixa."}
-                </p>
-            </div>
+            )}
         </div>
     );
 }

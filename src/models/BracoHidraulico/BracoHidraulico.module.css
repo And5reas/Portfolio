@@ -6,6 +6,10 @@
     color: #ffffff;
 }
 
+.ensinando {
+    grid-template-columns: minmax(0, 1fr) 340px;
+}
+
 .barra {
     display: flex;
     grid-area: barra;
@@ -155,6 +159,92 @@
     margin: 3px 0 0;
 }
 
+.ilustracao {
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 2px solid #3b4496;
+    border-radius: 10px;
+    background-color: #12163f;
+}
+
+.ilustracao svg {
+    display: block;
+    width: 100%;
+}
+
+.ilustracao p {
+    padding: 6px 8px;
+    font-size: 13px;
+    text-align: center;
+    background-color: #1F2770;
+}
+
+.zona {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.7);
+    stroke-dasharray: 3 2;
+}
+
+.mao {
+    transition: transform 0.5s ease-in-out;
+}
+
+.palma,
+.dedos {
+    stroke: #FBAB7E;
+    stroke-width: 5.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.palma { fill: #FBAB7E; }
+.dedos { fill: none; }
+
+.explicacao {
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+.explicacao h3 {
+    margin: 2px 0 6px;
+    font-size: 19px;
+    line-height: 1.25;
+}
+
+.explicacao ul {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.explicacao li {
+    margin-top: 6px;
+}
+
+.etapa {
+    color: #c9cdf0;
+    font-size: 13px;
+}
+
+.visualizador .principal {
+    background-color: #6E07F3;
+}
+
+.visualizador .principal:hover {
+    background-color: #5a05c9;
+}
+
+.visualizador .pular {
+    color: #c9cdf0;
+    text-decoration: underline;
+    background: none;
+}
+
+.visualizador .pular:hover {
+    color: #ffffff;
+    background: none;
+}
+
 .acoes {
     display: flex;
     gap: 8px;
@@ -183,6 +273,11 @@
         padding: 14px;
     }
 
+    .tutorial {
+        grid-template-columns: 130px 1fr;
+        align-items: start;
+    }
+
     .painel > button,
     .aviso,
     .gestos,
@@ -200,4 +295,18 @@
 
     .junta { gap: 0; }
     .dica { display: none; }
+
+    .ilustracao svg { height: 110px; }
+
+    /* Avançar fica sempre à mão, mesmo quando o texto precisa de rolagem */
+    .tutorial .acoes {
+        position: sticky;
+        bottom: -10px;
+        padding: 8px 0;
+        background-color: #1a1f58;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mao { transition: none; }
 }
