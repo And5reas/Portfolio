@@ -6,10 +6,13 @@ import MazeCave  from "./../assets/images/MazeCave.png"
 import Eclusa    from "./../assets/images/Eclusa.png"
 import Braco     from "./../assets/images/BracoRobo.png"
 import Merconomy from "./../assets/images/Merconomy.png"
+import Unisanta  from "./../assets/images/Unisanta.png"
+import InscricaoUnisanta from "./../assets/images/InscricaoUnisanta.png"
 
 // Icon title
 import GitHubLogo from  "./../assets/svg/githubLogo.svg"
 import Play       from  "./../assets/svg/play.svg"
+import Globe      from  "./../assets/svg/globe.svg"
 
 // Assets from projects
 import MensaoHonrosa from "./../pdfs/Menção Honrosa Engenharia Computação.pdf"
@@ -97,6 +100,24 @@ export default [
         "image": Merconomy, 
         "title": "Merconomy",
         "description": <p>Criei este aplicativo nas aulas de React-Native da minha faculdade. A intenção desse aplicativo (ainda em desenvolvimento) é gerenciar o custo de despesas de mercados. Também contará com uma ferramenta que lê a etiqueta do produto, pela câmera, e cadastra as informações durante as compras do usuário. Além disso, terá uma aba social para compartilhar promoções de produtos em mercados. O BackEnd está sendo feito em Python, utilizando o framework Django.</p>,
+        "assets": []
+    },
+    {
+        "id": 5,
+        "link": "https://unisanta.br/",
+        "linkImage": Globe,
+        "image": Unisanta,
+        "title": "Site da Unisanta",
+        "description": <p>Participei do projeto do <a href="https://unisanta.br/" target="_blank">site institucional</a> da Universidade Santa Cecília (Unisanta). O portal reúne os cursos de graduação, pós-graduação, mestrado, doutorado e extensão, nas modalidades presencial, semipresencial e EaD, além das formas de ingresso, notícias e agenda de eventos da universidade.</p>,
+        "assets": []
+    },
+    {
+        "id": 6,
+        "link": "https://inscricao.unisanta.br/",
+        "linkImage": Globe,
+        "image": InscricaoUnisanta,
+        "title": "Portal de Inscrição",
+        "description": <p>Participei do projeto do <a href="https://inscricao.unisanta.br/" target="_blank">portal de inscrição</a> da Universidade Santa Cecília (Unisanta). É por ele que os candidatos se inscrevem no vestibular e nos demais processos seletivos, escolhendo o processo e o curso desejado, e depois voltam para acompanhar a sua inscrição.</p>,
         "assets": []
     },
 ];
