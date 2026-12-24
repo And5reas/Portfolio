@@ -1,0 +1,513 @@
+.visualizador {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    width: 100%;
+    height: 100%;
+    color: #ffffff;
+}
+
+.visualizador * {
+    box-sizing: border-box;
+}
+
+.visualizador button,
+.visualizador input,
+.visualizador select {
+    font: inherit;
+}
+
+.visualizador button {
+    border: none;
+    color: #000000;
+    background-color: #808080;
+    cursor: pointer;
+}
+
+.visualizador button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.visualizador :focus-visible {
+    outline: 3px solid #F1FA8C;
+    outline-offset: 2px;
+}
+
+.barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 12px;
+    background-color: #1F2770;
+}
+
+.barra h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.barra button {
+    min-width: 36px;
+    min-height: 36px;
+    border-radius: 8px;
+    color: #ffffff;
+    background-color: #3b4496;
+}
+
+.barra button:hover {
+    background-color: #6E07F3;
+}
+
+.area {
+    display: flex;
+    grid-row: 2;
+    grid-column: 1;
+    padding: 16px;
+    overflow: auto;
+}
+
+/* Janela de 1024x600, o tamanho padrão do programa original */
+.janela {
+    --texto: #ffffff;
+    display: flex;
+    width: 100%;
+    max-width: 1024px;
+    min-height: min(600px, 100%);
+    margin: auto;
+    border: 1px solid #3b4496;
+    color: var(--texto);
+    background-color: #000000;
+}
+
+.janela[data-tema="Dark Blue"] {
+    background-color: #000046;
+}
+
+.janela[data-tema="White"] {
+    --texto: #000000;
+    background-color: #ffffff;
+}
+
+.login {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    width: 420px;
+    max-width: calc(100% - 20px);
+    margin: auto;
+    padding: 14px;
+    border: 2px solid #808080;
+    color: #000000;
+    background-color: #ffffff;
+}
+
+.login h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: normal;
+}
+
+.login > img {
+    height: 110px;
+}
+
+.login label {
+    display: flex;
+    position: relative;
+    align-items: center;
+    width: 100%;
+}
+
+.login label span {
+    width: 60px;
+}
+
+.login input {
+    flex: 1;
+    min-width: 0;
+    height: 34px;
+    padding: 0 40px 0 8px;
+    border: 1px solid #000000;
+    color: #000000;
+    background-color: #ffffff;
+}
+
+.login input[aria-invalid="true"] {
+    background-color: rgba(212, 25, 32, 0.6);
+}
+
+.login button[type="submit"] {
+    min-width: 110px;
+    padding: 6px 12px;
+    color: #ffffff;
+    background-color: #5f5f5f;
+}
+
+.login .olho {
+    display: flex;
+    position: absolute;
+    right: 4px;
+    padding: 0;
+    background: none;
+}
+
+.erro {
+    min-height: 24px;
+    color: #c40000;
+}
+
+.dica {
+    font-size: 13px;
+    text-align: center;
+}
+
+.lateral {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: 260px;
+    padding: 24px 20px;
+    background-color: rgba(77, 51, 77, 0.5);
+}
+
+.lateral .logo {
+    align-self: center;
+    height: 140px;
+    margin-bottom: 24px;
+    padding: 8px;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+.lateral button {
+    display: flex;
+    flex: 1;
+    gap: 16px;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 20px;
+    border: 1px solid #000000;
+}
+
+.lateral button img {
+    width: 28px;
+}
+
+.lateral button:hover:not(:disabled) {
+    background-color: #9a9a9a;
+}
+
+.lateral button[aria-current="page"] {
+    background-color: #5cae4b;
+}
+
+.conteudo {
+    flex: 1;
+    min-width: 0;
+    padding: 32px;
+}
+
+.principal {
+    display: grid;
+    grid-template: 56px 56px 1fr / 1fr 1fr;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+}
+
+.principal button {
+    height: 100%;
+}
+
+.principal button[aria-pressed="true"] {
+    color: #ffffff;
+    background-color: #1d6f91;
+}
+
+.bpm {
+    font-size: 28px;
+}
+
+.estado {
+    grid-column: 1 / -1;
+    padding: 40px 0;
+    font-size: 24px;
+}
+
+.alertas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    height: 100%;
+}
+
+.temporizador {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    padding: 10px;
+    border-radius: 25px;
+    background-color: rgba(0, 128, 196, 0.7);
+}
+
+.temporizador header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-left: 10px;
+}
+
+.temporizador header span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.temporizador header button {
+    display: flex;
+    flex: none;
+    padding: 4px;
+    border-radius: 10px;
+    background: none;
+}
+
+.relogio {
+    display: grid;
+    place-items: center;
+    width: 130px;
+    aspect-ratio: 1;
+    margin: 4px 0;
+    border: 5px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 26px;
+    font-variant-numeric: tabular-nums;
+    background: conic-gradient(#004d66 var(--angulo), rgba(255, 255, 255, 0.3) 0);
+    background-clip: padding-box;
+    text-shadow: 0 0 4px #000000;
+}
+
+.controles {
+    display: flex;
+    gap: 10px;
+}
+
+.controles button {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: rgba(61, 255, 168, 0.7);
+}
+
+.controles button:active,
+.temporizador header button:active {
+    background-color: rgba(197, 61, 255, 0.4);
+}
+
+.popup {
+    width: 450px;
+    max-width: calc(100% - 20px);
+    border: 1px solid #1d6f91;
+    color: #ffffff;
+    background-color: #2b2b2b;
+}
+
+.popup::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.popup form {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+}
+
+.popup h3 {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #1d6f91;
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.popup label {
+    grid-column: span 2;
+}
+
+.popup .nome {
+    display: flex;
+    grid-column: 1 / -1;
+    gap: 8px;
+    align-items: center;
+}
+
+.popup .nome input {
+    flex: 1;
+    min-width: 0;
+}
+
+.popup input,
+.popup select {
+    width: 100%;
+    height: 36px;
+    padding: 0 8px;
+}
+
+.popup button {
+    grid-column: span 3;
+    height: 40px;
+}
+
+.relatorios > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+
+.relatorios button {
+    width: 260px;
+    height: 50px;
+}
+
+.relatorios > p {
+    text-align: center;
+}
+
+.grafico {
+    display: block;
+    width: 100%;
+    max-height: 440px;
+}
+
+.grafico text {
+    font-size: 14px;
+    text-anchor: middle;
+}
+
+.configuracoes select {
+    display: block;
+    width: 100%;
+    height: 40px;
+    margin-top: 6px;
+    border: none;
+    color: #000000;
+    text-align: center;
+    background-color: #999999;
+}
+
+.simulador {
+    display: flex;
+    grid-row: 3;
+    gap: 24px;
+    align-items: center;
+    padding: 10px 16px;
+    background-color: #1F2770;
+}
+
+.simulador label {
+    flex: 0 0 260px;
+}
+
+.simulador input {
+    display: block;
+    width: 100%;
+    accent-color: #6E07F3;
+}
+
+.simulador p {
+    font-size: 14px;
+}
+
+.avisos {
+    display: flex;
+    grid-row: 2;
+    grid-column: 1;
+    align-self: end;
+    justify-self: end;
+    z-index: 1;
+    flex-direction: column;
+    gap: 8px;
+    width: 320px;
+    margin: 16px;
+    max-width: calc(100% - 32px);
+}
+
+.aviso {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    border-left: 5px solid #FF5555;
+    border-radius: 6px;
+    background-color: #2b2b2b;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+}
+
+.aviso button {
+    padding: 6px 14px;
+    border-radius: 6px;
+}
+
+@media only screen and (max-width: 764px) {
+    .area {
+        padding: 8px;
+    }
+
+    .janela {
+        flex-direction: column;
+        min-height: 100%;
+    }
+
+    .lateral {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: 100%;
+        padding: 8px;
+    }
+
+    .lateral .logo {
+        display: none;
+    }
+
+    .lateral button {
+        flex-direction: column;
+        gap: 2px;
+        padding: 6px 2px;
+        font-size: 13px;
+    }
+
+    .conteudo {
+        padding: 12px;
+    }
+
+    .relogio {
+        width: 110px;
+        font-size: 20px;
+    }
+
+    .simulador {
+        flex-direction: column;
+        gap: 6px;
+        align-items: stretch;
+    }
+
+    .simulador label {
+        flex: none;
+    }
+
+    .simulador p {
+        font-size: 12px;
+    }
+}

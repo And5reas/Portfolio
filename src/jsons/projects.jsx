@@ -23,6 +23,10 @@ export default [
         "linkImage": GitHubLogo,
         "image": MoreLife, 
         "title": "MoreLife", 
+        "interactive": {
+            "label": "Visualizar software",
+            "content": lazy(() => import("./../softwares/MoreLife/MoreLife.jsx"))
+        },
         "description": <p>O <a href="https://github.com/And5reas/MoreLifeProjectt" target="_blank">MoreLife</a> foi criado com o objetivo de monitorar os batimentos cardíacos de pessoas que jogam videogames competitivamente por muito tempo. Também, e não menos importante, para pessoas que têm problemas cardíacos e gostam de jogar. Essa ideia surgiu quando um amigo meu, chamado Henrique Sartori, parou de jogar por conta de ter sofrido uma arritmia cardíaca depois de uma jogatina de League of Legends.<br /> O programa foi desenvolvido em Python, utilizando Kivy como linguagem de criação de interfaces gráficas. Este projeto premiou a mim e à minha equipe com o primeiro lugar e <a className="label" data="0/Mensao" >Mensão Horrosa</a> na 15ª edição do COBRIC (Congresso de Iniciação Científica), também ficamos entre os 10 melhores na 23ª edição do CONIC (Congresso Nacional de Iniciação Científica). Além disso, este projeto foi publicado na revista <a className="label" data="0/Revista">CREA-SP</a>.</p>,
         "assets": [
             {
