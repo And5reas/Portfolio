@@ -9,6 +9,7 @@ import Merconomy from "./../assets/images/Merconomy.png"
 import Unisanta  from "./../assets/images/Unisanta.png"
 import InscricaoUnisanta from "./../assets/images/InscricaoUnisanta.png"
 import BalancaInteligente from "./../assets/images/BalancaInteligente.png"
+import And5reasFirefly from "./../assets/images/And5reasFirefly.png"
 
 // Icon title
 import GitHubLogo from  "./../assets/svg/githubLogo.svg"
@@ -138,6 +139,19 @@ export default [
                 <li><strong>Integração:</strong> garanti que balança, backend e aplicativo funcionassem juntos.</li>
             </ul>
             <p>O backend usa Python, FastAPI e PostgreSQL, com o modelo SigLIP para reconhecer os alimentos, e o aplicativo foi feito em Kotlin com Compose Multiplatform. Veja o código: <a href="https://github.com/n0cturnes/balanca_inteligente_frontend_app" target="_blank">aplicativo</a>, <a href="https://github.com/n0cturnes/balanca_inteligente_circuit" target="_blank">circuito</a> e <a href="https://github.com/Linkado36778/Smart_Balance_Backend" target="_blank">backend</a>.</p>
+        </>,
+        "assets": []
+    },
+    {
+        "id": 8,
+        "link": "https://forgejo.andreaswilliamporcel.com.br/And5reas/Financial_firefly_app",
+        "linkImage": Globe,
+        "image": And5reasFirefly,
+        "title": "And5reasFirefly",
+        "description": <>
+            <p><strong>Meu primeiro projeto com cerca de 90% do desenvolvimento feito com IA.</strong> É um <a href="https://forgejo.andreaswilliamporcel.com.br/And5reas/Financial_firefly_app" target="_blank">aplicativo</a> de finanças pessoais para Android, feito em Flutter.</p>
+            <p><strong>Integrado ao Firefly III:</strong> o app usa a API do <a href="https://www.firefly-iii.org/" target="_blank">Firefly III</a>, um gerenciador financeiro de código aberto, como backend. Por ele, registro despesas, receitas e transferências e acompanho contas, orçamentos, assinaturas, cofrinhos e relatórios.</p>
+            <p>Também funciona sem conexão: as alterações ficam guardadas no celular e são enviadas quando o servidor volta a responder.</p>
         </>,
         "assets": []
     },
