@@ -40,7 +40,7 @@ export default [
                 <li><strong>Servidor:</strong> preparei o ambiente do backend, com Docker, Nginx Proxy Manager e Cloudflare.</li>
                 <li><strong>Integração:</strong> garanti que balança, backend e aplicativo funcionassem juntos.</li>
             </ul>
-            <p>O backend usa Python, FastAPI e PostgreSQL, com o modelo SigLIP para reconhecer os alimentos, e o aplicativo foi feito em Kotlin com Compose Multiplatform. Veja o código: <a href="https://github.com/n0cturnes/balanca_inteligente_frontend_app" target="_blank">aplicativo</a>, <a href="https://github.com/n0cturnes/balanca_inteligente_circuit" target="_blank">circuito</a> e <a href="https://github.com/Linkado36778/Smart_Balance_Backend" target="_blank">backend</a>.</p>
+            <p>O backend usa Python, FastAPI e PostgreSQL, com o modelo SigLIP para reconhecer os alimentos, e o aplicativo foi feito em Kotlin com Compose Multiplatform. Veja o código: <a href="https://github.com/n0cturnes/balanca_inteligente_circuit" target="_blank">circuito</a> e <a href="https://github.com/Linkado36778/Smart_Balance_Backend" target="_blank">backend</a>.</p>
         </>,
         "assets": []
     },
