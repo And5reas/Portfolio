@@ -1,23 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { JUNTAS, POSE_INICIAL, moverJunta } from "./cinematica.js";
 import { criarCena } from "./cena.js";
+import { DEMONSTRACAO, TEMPO_DO_PASSO } from "./demonstracao.js";
 import { CONTROLES, descrever } from "./gestos.js";
 import Camera from "./Camera.jsx";
 import Tutorial from "./Tutorial.jsx";
 import style from "./BracoHidraulico.module.css";
-
-// Pega algo de um lado da mesa e leva para o outro, como no vídeo do projeto
-const DEMONSTRACAO = [
-    { base: -40, ombro: 15, cotovelo: 63, garra: 100 },
-    { base: -40, ombro: 38, cotovelo: 64, garra: 100 },
-    { base: -40, ombro: 38, cotovelo: 64, garra: 10 },
-    { base: -40, ombro: 10, cotovelo: 70, garra: 10 },
-    { base: 40, ombro: 10, cotovelo: 70, garra: 10 },
-    { base: 40, ombro: 38, cotovelo: 64, garra: 10 },
-    { base: 40, ombro: 38, cotovelo: 64, garra: 100 },
-    { base: 40, ombro: 15, cotovelo: 63, garra: 100 },
-];
-const TEMPO_DO_PASSO = 2200;
 
 export default function BracoHidraulico({ onClose }) {
     const [pose, setPose] = useState(POSE_INICIAL);
@@ -100,9 +88,16 @@ export default function BracoHidraulico({ onClose }) {
         setComCamera(false);
     };
 
+    const alternarDemonstracao = () => {
+        // A demonstração conta com o bloco no lugar inicial
+        if (!demonstrando) cena.current?.bloco.restaurar();
+        setDemonstrando(!demonstrando);
+    };
+
     const restaurar = () => {
         setDemonstrando(false);
         setPose(POSE_INICIAL);
+        cena.current?.bloco.restaurar();
         cena.current?.centralizar();
     };
 
@@ -115,7 +110,7 @@ export default function BracoHidraulico({ onClose }) {
                 <button type="button" onClick={onClose} aria-label="Fechar modelo 3D">✕</button>
             </div>
 
-            <div ref={palco} className={style.palco} role="img" aria-label="Modelo 3D do braço hidráulico de papelão">
+            <div ref={palco} className={style.palco} role="img" aria-label="Modelo 3D do braço hidráulico de papelão, com um bloco vermelho solto na mesa">
                 {erro && <p className={style.erro}>Não foi possível mostrar o modelo: este navegador está sem suporte a WebGL.</p>}
             </div>
 
@@ -157,15 +152,15 @@ export default function BracoHidraulico({ onClose }) {
                         </label>
                     ))}
                     <div className={style.acoes}>
-                        <button type="button" aria-pressed={demonstrando} onClick={() => setDemonstrando(!demonstrando)}>
+                        <button type="button" aria-pressed={demonstrando} onClick={alternarDemonstracao}>
                             {demonstrando ? "Parar" : "Demonstração"}
                         </button>
                         <button type="button" onClick={restaurar}>Restaurar</button>
                     </div>
                     <p className={style.dica}>
                         {comCamera
-                            ? "Afaste o pulso do retângulo para mover e volte para ele, ou tire a mão, para parar. Mantenha a mão inteira na imagem, que não sai do seu aparelho."
-                            : "Arraste para girar a visão e use a roda ou a pinça para aproximar. O braço para sozinho antes de bater na mesa ou na caixa."}
+                            ? "O bloco brilha quando dá para pegá-lo. Afaste o pulso do retângulo para mover e volte para ele, ou tire a mão, para parar. Mantenha a mão inteira na imagem, que não sai do seu aparelho."
+                            : "Para pegar o bloco, desça a garra aberta em volta dele até ele brilhar e feche. Arraste para girar a visão e use a roda ou a pinça para aproximar. O braço para sozinho antes de bater na mesa ou na caixa."}
                     </p>
                 </div>
             )}

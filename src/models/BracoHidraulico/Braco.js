@@ -19,6 +19,8 @@ const fracao = (junta, valor) => MathUtils.inverseLerp(JUNTAS[junta].min, JUNTAS
 export class Braco extends Group {
     pose = { ...POSE_INICIAL };
     alvo = { ...POSE_INICIAL };
+    /** Até onde a garra consegue fechar: maior que 0 quando há algo entre as pinças */
+    garraMinima = 0;
 
     #m = criarMateriais();
     #prato = new Group();
@@ -44,8 +46,10 @@ export class Braco extends Group {
 
     /** Avança o movimento; devolve false quando o braço já está parado no alvo */
     passo(segundos) {
-        if (Object.keys(JUNTAS).every((junta) => this.pose[junta] === this.alvo[junta])) return false;
-        this.pose = aproximar(this.pose, this.alvo, segundos);
+        const proxima = aproximar(this.pose, this.alvo, segundos);
+        proxima.garra = Math.max(proxima.garra, this.garraMinima);
+        if (Object.keys(JUNTAS).every((junta) => this.pose[junta] === proxima[junta])) return false;
+        this.pose = proxima;
         this.#aplicar();
         return true;
     }

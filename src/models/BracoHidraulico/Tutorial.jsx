@@ -17,7 +17,7 @@ const ETAPAS = [
     {
         titulo: "Polegar e indicador juntos",
         gesto: "pinca",
-        texto: "Encoste os dois dedos para trocar o que a mão controla.",
+        texto: "Encoste os dois dedos para trocar o que a mão controla. Depois, tente pegar o bloco vermelho da mesa.",
         move: true,
     },
 ];

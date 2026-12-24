@@ -5,6 +5,9 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { Braco } from "./Braco.js";
+import { Bloco, GARRA_NO_BLOCO, LADO } from "./bloco.js";
+import { POSE_NO_BLOCO } from "./demonstracao.js";
+import { malha } from "./pecas.js";
 
 const CAMERA = [6.2, 4.6, -9.7];
 const FOCO = [1.1, 2.2, 0];
@@ -40,7 +43,15 @@ export function criarCena(elemento) {
     mesa.position.y = -0.15;
     mesa.receiveShadow = true;
     const braco = new Braco();
-    cena.add(mesa, braco);
+    const bloco = new Bloco(POSE_NO_BLOCO);
+    const cubo = malha(new RoundedBoxGeometry(LADO, LADO, LADO, 3, 0.03), new MeshStandardMaterial({ color: "#d23b2f", emissive: "#ff7a3c", emissiveIntensity: 0, roughness: 0.6 }));
+    const posicionarCubo = () => {
+        cubo.position.set(bloco.x, bloco.y, bloco.z);
+        cubo.rotation.y = bloco.giro;
+        cubo.material.emissiveIntensity = bloco.aoAlcance ? 0.5 : 0;
+    };
+    posicionarCubo();
+    cena.add(mesa, braco, cubo);
 
     const camera = new PerspectiveCamera(38, 1, 0.1, 100);
     const controles = new OrbitControls(camera, renderer.domElement);
@@ -63,8 +74,11 @@ export function criarCena(elemento) {
         const segundos = Math.min((agora - anterior) / 1000, 0.1);
         anterior = agora;
         const moveu = braco.passo(segundos);
+        const empurrou = bloco.passo(braco.pose, segundos);
+        braco.garraMinima = bloco.preso ? GARRA_NO_BLOCO : 0;
+        if (empurrou) posicionarCubo();
         const girou = controles.update();
-        if (moveu || girou || redesenhar) renderer.render(cena, camera);
+        if (moveu || empurrou || girou || redesenhar) renderer.render(cena, camera);
         redesenhar = false;
     });
 
@@ -97,5 +111,5 @@ export function criarCena(elemento) {
         renderer.domElement.remove();
     };
 
-    return { braco, centralizar, destruir };
+    return { braco, bloco: { restaurar: () => { bloco.restaurar(); posicionarCubo(); redesenhar = true; } }, centralizar, destruir };
 }
