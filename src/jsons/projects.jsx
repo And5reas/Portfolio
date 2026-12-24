@@ -8,6 +8,7 @@ import Braco     from "./../assets/images/BracoRobo.png"
 import Merconomy from "./../assets/images/Merconomy.png"
 import Unisanta  from "./../assets/images/Unisanta.png"
 import InscricaoUnisanta from "./../assets/images/InscricaoUnisanta.png"
+import BalancaInteligente from "./../assets/images/BalancaInteligente.png"
 
 // Icon title
 import GitHubLogo from  "./../assets/svg/githubLogo.svg"
@@ -118,6 +119,26 @@ export default [
         "image": InscricaoUnisanta,
         "title": "Portal de Inscrição",
         "description": <p>Participei do projeto do <a href="https://inscricao.unisanta.br/" target="_blank">portal de inscrição</a> da Universidade Santa Cecília (Unisanta). É por ele que os candidatos se inscrevem no vestibular e nos demais processos seletivos, escolhendo o processo e o curso desejado, e depois voltam para acompanhar a sua inscrição.</p>,
+        "assets": []
+    },
+    {
+        "id": 7,
+        "link": "https://github.com/Linkado36778/Smart_Balance_Backend",
+        "linkImage": GitHubLogo,
+        "image": BalancaInteligente,
+        "title": "Balança Inteligente",
+        "description": <>
+            <p>Meu TCC de Engenharia da Computação na Unisanta, feito em equipe com mais três pessoas. É uma balança que pesa o alimento, o identifica pela câmera e calcula os seus nutrientes. O resultado vai para um aplicativo, onde o paciente registra as refeições e o nutricionista pode acompanhá-lo.</p>
+            <p><strong>Fui o principal responsável por:</strong></p>
+            <ul>
+                <li><strong>Liderança:</strong> comandei a equipe durante o projeto.</li>
+                <li><strong>Firmware:</strong> desenvolvi o programa da balança em C, com a interface da tela touch em LVGL.</li>
+                <li><strong>Imagem Linux:</strong> criei com o Buildroot o sistema que roda no Raspberry Pi Zero 2 W.</li>
+                <li><strong>Servidor:</strong> preparei o ambiente do backend, com Docker, Nginx Proxy Manager e Cloudflare.</li>
+                <li><strong>Integração:</strong> garanti que balança, backend e aplicativo funcionassem juntos.</li>
+            </ul>
+            <p>O backend usa Python, FastAPI e PostgreSQL, com o modelo SigLIP para reconhecer os alimentos, e o aplicativo foi feito em Kotlin com Compose Multiplatform. Veja o código: <a href="https://github.com/n0cturnes/balanca_inteligente_frontend_app" target="_blank">aplicativo</a>, <a href="https://github.com/n0cturnes/balanca_inteligente_circuit" target="_blank">circuito</a> e <a href="https://github.com/Linkado36778/Smart_Balance_Backend" target="_blank">backend</a>.</p>
+        </>,
         "assets": []
     },
 ];
