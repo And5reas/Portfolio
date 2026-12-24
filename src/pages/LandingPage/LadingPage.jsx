@@ -1,16 +1,33 @@
 import { useRef } from "react";
+import { motion } from "framer-motion";
 import PortfolioItem from "../../components/PortifolioItem/PortfolioItem.jsx";
 import DevicesAnimated from "../../components/animations/LandingPageAnimation/Devices.jsx";
+import { reveal } from "../../components/animations/Reveal/reveal.js";
 import style from "./LadingPage.module.css";
 import projects from "../../jsons/projects.jsx"
+import tools from "../../jsons/tools.js"
 
-import WebsiteIcon    from "./../../assets/images/websiteIcon.png"
-import ProfilePicture from "./../../assets/images/profilePicture.jpg"
+import Logo           from "./../../assets/svg/logoBranco.svg"
+import ProfilePicture from "./../../assets/images/profilePicture.webp"
 import GithubIcon from "./../../assets/images/githubLogo.png"
 import YoutubeIcon from "./../../assets/images/youtubeLogo.png"
-import PythonLogo from "./../../assets/svg/pythonLogo.svg"
-import SqlLogo from "./../../assets/svg/sqlLogo.svg"
-import JavascriptLogo from "./../../assets/svg/javascriptLogo.svg"
+
+const SOCIAL = [
+    { name: "GitHub", icon: GithubIcon, link: "https://github.com/and5reas" },
+    { name: "YouTube", icon: YoutubeIcon, link: "https://www.youtube.com/@andreaswilliamporcel2042" },
+]
+
+function SocialMedia() {
+    return (
+        <div className={style.socialMedia}>
+            {SOCIAL.map(({ name, icon, link }) => (
+                <a key={name} href={link} target="_blank" rel="noreferrer">
+                    <img src={icon} alt="" />{name}
+                </a>
+            ))}
+        </div>
+    )
+}
 
 function LadingPage() {
 
@@ -23,67 +40,70 @@ function LadingPage() {
 
     const sectionContent2 = {
         title: "Olá meu nome é Andreas William Porcel, prazer em te ter por aqui :D",
-        description: "Sou estudante de Engenharia da Computação na Universidade Santa Cecília, atualmente estou no 7º semestre. Este site foi criado com o intuito de divulgar meu trabalho, como uma espécie de portfólio. Amo o que faço e me entrego de corpo e alma a cada projeto. Espero que goste do meu trabalho!",
-        titleTools: "Aqui estão algumas das muitas ferramentas que utilizo no meu dia a dia",
-        tools: {
-            python: "Utilizo Python para diversas tarefas, pois sou particularmente apaixonado por esta linguagem. Ela é fácil de criar projetos e possui um grande suporte da comunidade. Já desenvolvi projetos com inteligência artificial utilizando Python, mas principalmente a utilizo para tratamento de dados.",
-            sql: "SQL é essencial para o meu campo de trabalho e é onde pretendo construir minha carreira. Tenho bastante familiaridade com essa ferramenta e, como você verá no meu portfólio, incluo um banco de dados SQL em quase todos os meus softwares.",
-            javascript: "JavaScript é uma linguagem que, na minha opinião, se assemelha bastante ao Python. Gosto muito da biblioteca React que o JS oferece. Para mim, JavaScript, junto com HTML e CSS, formam o trio perfeito para criação de interfaces gráficas (GUI, Graphical User Interface)."
-        }
+        description: "Sou estudante de Engenharia da Computação na Universidade Santa Cecília e entusiasta da tecnologia e do desenvolvimento de software.\n\nEste espaço é meu laboratório digital: um lugar onde compartilho projetos, experiências, aprendizados e soluções que desenvolvo ao longo da minha jornada na tecnologia.\n\nAcredito que programar vai muito além de escrever código: é transformar ideias em soluções, enfrentar desafios e explorar constantemente novas possibilidades. Gosto de aprender, experimentar e construir projetos que unam criatividade, inovação e engenharia.\n\nSeja bem-vindo ao meu universo! Explore meus projetos e conheça um pouco mais sobre o que sou capaz de construir.",
+        titleTools: "Ferramentas que mais uso no meu dia a dia",
+        moreTools: "Também trabalho com Angular, Express, MySQL, Tailwind CSS e C com LVGL em sistemas embarcados."
     }
 
     return (
-        <div ref={constraint}>
-            <div className={style.landingContainer1}>
-                <div className={style.header}>
-                    <img src={WebsiteIcon} alt="Website icon" />
-                </div>
-                <div className={style.mainTitleContainer} >
-                    <h1 className={style.mainTitle}>{sectionContent1.title}</h1>
-                    <h2 className={style.mainSubTitle}>{sectionContent1.subTitle}</h2>
-                </div>
-                <div className={style.profileContainer}>
-                    <img className={style.profileImg} src={ProfilePicture} alt="Profile picture" />
-                </div>
-                {window.innerWidth < 764 ? null : <DevicesAnimated />}
-            </div>
-            <div className={style.landingContainer2}>
-                <div className={style.aboutContainer}>
-                    <h1 className={style.aboutTitle}>{sectionContent2.title}</h1>
-                    <h2 className={style.aboutDescription}>{sectionContent2.description}</h2>
-                    <div className={style.socialMedia}>
-                        <a href="https://github.com/and5reas" target="_blanck" >
-                            <img className={style.socialMediaImage} src={GithubIcon} alt="My Github" />
-                        </a>
-                        <a href="https://www.youtube.com/@andreaswilliamporcel2042" target="_blanck" >
-                            <img className={style.socialMediaImage} src={YoutubeIcon} alt="My Youtube" />
-                        </a>
-                        {/* <a href="https://www.instagram.com/and5reas_md/" target="_blanck" >
-                            <img className={style.socialMediaImage} src="./../../assets/images/instagramLogo.png" alt="My Instagram" />
-                        </a> */}
+        <div ref={constraint} className={style.page}>
+            <header className={style.header}>
+                <a href="#inicio" aria-label="Início"><img src={Logo} alt="" /></a>
+                <nav aria-label="Seções do site">
+                    <a href="#sobre">Sobre</a>
+                    <a href="#ferramentas">Ferramentas</a>
+                    <a href="#projetos">Projetos</a>
+                </nav>
+            </header>
+            <main>
+                <section id="inicio" className={style.hero}>
+                    <div className={style.heroContent}>
+                        <div>
+                            <h1>{sectionContent1.title}</h1>
+                            <p className={style.subTitle}>{sectionContent1.subTitle}</p>
+                            <div className={style.actions}>
+                                <a className={style.primary} href="#projetos">Ver projetos</a>
+                                <SocialMedia />
+                            </div>
+                        </div>
+                        <img className={style.profileImg} src={ProfilePicture} alt="Andreas William Porcel" />
                     </div>
-                </div>
-                <h3 className={style.aboutTitleTools}>{sectionContent2.titleTools}</h3>
-                <div className={style.toolsContainer}>
-                    <div className={style.toolContainer}>
-                        <img className={style.iconTool} src={PythonLogo} alt="Icon" />
-                        <p className={style.descriptionTool}>{sectionContent2.tools.python}</p>
+                    <div className={style.desk} aria-hidden="true"><DevicesAnimated /></div>
+                </section>
+                <section id="sobre" className={style.about}>
+                    <motion.h2 {...reveal()}>{sectionContent2.title}</motion.h2>
+                    <div>
+                        {sectionContent2.description.split("\n\n").map(paragraph => (
+                            <motion.p key={paragraph} {...reveal()}>{paragraph}</motion.p>
+                        ))}
                     </div>
-                    <div className={style.toolContainer}>
-                        <img className={style.iconTool} src={SqlLogo} alt="Icon" />
-                        <p className={style.descriptionTool}>{sectionContent2.tools.sql}</p>
+                </section>
+                <section id="ferramentas" className={style.tools}>
+                    <motion.h2 {...reveal()}>{sectionContent2.titleTools}</motion.h2>
+                    <ul>
+                        {tools.map(({ name, icon, description }, index) => (
+                            <motion.li key={name} {...reveal((index % 4) * 0.1)}>
+                                <img src={icon} alt="" />
+                                <div>
+                                    <h3>{name}</h3>
+                                    <p>{description}</p>
+                                </div>
+                            </motion.li>
+                        ))}
+                    </ul>
+                    <motion.p className={style.moreTools} {...reveal()}>{sectionContent2.moreTools}</motion.p>
+                </section>
+                <section id="projetos" className={style.projects}>
+                    <motion.h2 {...reveal()}>Projetos</motion.h2>
+                    <div className={style.grid}>
+                        <PortfolioItem items={projects} constraint={constraint}/>
                     </div>
-                    <div className={style.toolContainer}>
-                        <img className={style.iconTool} src={JavascriptLogo} alt="Icon" />
-                        <p className={style.descriptionTool}>{sectionContent2.tools.javascript}</p>
-                    </div>
-                </div>
-            </div>
-            <div className={style.landingContainer3}>
-                <div className={style.portfoliosContainer}>
-                    <PortfolioItem items={projects} constraint={constraint}/>
-                </div>
-            </div>
+                </section>
+            </main>
+            <footer className={style.footer}>
+                <p>Andreas William Porcel</p>
+                <SocialMedia />
+            </footer>
         </div>
     );
 };

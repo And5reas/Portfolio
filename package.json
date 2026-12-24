@@ -13,6 +13,7 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
     "@fontsource/chango": "^5.3.1",
     "@mediapipe/tasks-vision": "0.10.35",
     "framer-motion": "^15.0.3",

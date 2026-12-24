@@ -1,52 +1,39 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import style from "./RenderPdfs.module.css"
-import styleHeader from "./../PortifolioItem/PortfolioItem.module.css"
-import closeIcon from "./../../assets/svg/closeIcon.svg"
 
-function RenderPdfs({assets, constraint}) {
+/** Mostra um arquivo do projeto (PDF ou imagem) em uma janela sobre a página */
+function RenderPdfs({ asset, onClose }) {
 
-    const [moveContainer, setMoveContainer] = useState(false)
-    const [closeBtn, setCloseBtn] = useState(false)
-    
-    const pdfsList = assets.map(asset => {
+    const dialog = useRef(null)
 
-        return (
-            <motion.div 
-                key={asset.id}
-                drag={moveContainer}
-                dragConstraints={constraint}
-                className={style.container}
-                style={{display: asset.hidden}}
-            >
-                <motion.div 
-                    onHoverStart={() => setMoveContainer(true)} 
-                    onHoverEnd={() => setMoveContainer(false)} 
-                    className={styleHeader.header} 
-                    style={{height: "40px"}}
-                >
-                    <motion.div 
-                        className={style.close + " close"}
-                        data={asset.data}
-                        onHoverStart={() => setCloseBtn(true)}
-                        onHoverEnd={() => setCloseBtn(false)}
-                    >
-                        <div className={styleHeader.circle} style={{backgroundColor: "#FF5555", marginRight: "15px"}} >
-                            <img data={asset.data} style={{display: closeBtn ? "" : "none"}} src={closeIcon} alt="closeIcon" />
-                        </div>
-                    </motion.div>
-                </motion.div>
-                <object 
-                    className={style.pdf} 
-                    data={asset.file} 
-                    type="application/pdf" 
-                    style={{height: asset.heigth, width: asset.width}}
-                />
-            </motion.div>
-        );
-    })
+    useEffect(() => {
+        const element = dialog.current
+        element.showModal()
+        return () => element.close()
+    }, [])
 
-    return (pdfsList.length > 0 ? pdfsList : null);
+    return createPortal(
+        <dialog
+            ref={dialog}
+            className={style.container}
+            aria-label="Arquivo do projeto"
+            onCancel={onClose}
+            onClick={e => e.target === e.currentTarget && onClose()}
+        >
+            <div className={style.header}>
+                <a href={asset.file} target="_blank" rel="noreferrer">Abrir em outra aba</a>
+                <button type="button" onClick={onClose} aria-label="Fechar">✕</button>
+            </div>
+            <iframe
+                className={style.pdf}
+                src={asset.file}
+                title="Arquivo do projeto"
+                style={{height: asset.heigth, width: asset.width}}
+            />
+        </dialog>,
+        document.body
+    )
 };
 
 export default RenderPdfs;

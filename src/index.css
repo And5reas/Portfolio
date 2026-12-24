@@ -1,7 +1,30 @@
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  --indigo: #1F2770;
+  --indigo-deep: #161c54;
+  --peach: #FBAB7E;
+  --yellow: #F7CE68;
+  --cream: #FFF3E8;
+  --ink: #1a1d3a;
+  color-scheme: light;
+  color: var(--ink);
+  font-family: "Hanken Grotesk Variable", system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cream);
+}
+
+button {
+  font-family: inherit;
 }
 
 p {
@@ -9,8 +32,23 @@ p {
   padding: 0;
 }
 
+:focus-visible {
+  outline: 3px solid #6E07F3;
+  outline-offset: 3px;
+}
+
 .label {
-  color: rgb(0, 21, 255);
+  padding: 0;
+  border: none;
+  color: #1b2bd0;
+  font: inherit;
   text-decoration: underline;
+  background: none;
   cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
 }

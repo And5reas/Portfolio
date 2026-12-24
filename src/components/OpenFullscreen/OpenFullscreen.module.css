@@ -1,12 +1,12 @@
 .open {
-    margin: 0 10px 10px 10px;
+    margin: auto 0 0;
     padding: 10px 24px;
     border: none;
     border-radius: 20px;
     color: #ffffff;
-    font-size: 18px;
+    font-size: 1.05rem;
     font-weight: bold;
-    background-color: #1F2770;
+    background-color: var(--indigo);
     cursor: pointer;
     transition: 0.2s ease-in;
 }

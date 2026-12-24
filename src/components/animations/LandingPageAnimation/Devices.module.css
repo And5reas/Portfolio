@@ -1,8 +1,9 @@
 .container {
     position: relative;
-    width: 100%;
+    flex: none;
+    width: 960px;
     height: 300px;
-    bottom: 0;
+    transform-origin: bottom center;
 }
 
 .promptContainer {
@@ -33,7 +34,7 @@
     width: 300px;
     height: 237px;
     bottom: 0;
-    left: 83vh;
+    left: 440px;
 }
 
 .star {
@@ -76,7 +77,7 @@
     width: 202px;
     height: 224px;
     bottom: -13px;
-    left: 64vh;
+    left: 262px;
 }
 
 .hologramContainer {
@@ -87,7 +88,7 @@
     width: 187px;
     height: 254px;
     bottom: 0;
-    left: 27vh;
+    left: 20px;
 }
 
 .world {
@@ -122,7 +123,7 @@
     width: 46px;
     height: 81px;
     bottom: 0;
-    left: 108vh;
+    left: 756px;
 }
 
 .tools {
@@ -132,7 +133,7 @@
     height: 29px;
     cursor: grab;
     bottom: 0;
-    left: 125vh;
+    left: 812px;
 }
 
 .clockContainer {
@@ -142,7 +143,7 @@
     height: 125px;
     cursor: grab;
     top: 20px;
-    right: 30vh;
+    right: 60px;
 }
 
 .hours {
@@ -165,4 +166,17 @@
     height: 10px;
     top: 58px;
     left: 62px;
+}
+
+/* A cena tem largura fixa e encolhe inteira nas telas menores */
+@media only screen and (max-width: 1000px) {
+    .container { transform: scale(0.74); }
+}
+
+@media only screen and (max-width: 764px) {
+    .container { transform: scale(0.55); }
+}
+
+@media only screen and (max-width: 560px) {
+    .container { transform: scale(0.37); }
 }
